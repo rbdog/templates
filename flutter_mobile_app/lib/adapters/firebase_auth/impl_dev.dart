@@ -25,7 +25,7 @@ class ImplDev implements FirebaseAuth {
 
   @override
   Future<bool> isSignedIn() async {
-    Future.delayed(const Duration(seconds: 1));
+    await Future.delayed(const Duration(seconds: 1));
     return true;
   }
 

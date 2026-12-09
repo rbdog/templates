@@ -59,7 +59,7 @@ final appStoreProvider = Provider<AppStore>((ref) {
 final consoleProvider = Provider.autoDispose<Console>((ref) {
   const debugConsole = console.ImplDefault();
   const releaseConsole = console.ImplDisabled();
-  return kReleaseMode ? debugConsole : releaseConsole;
+  return kReleaseMode ? releaseConsole : debugConsole;
 });
 
 /// Firebase Analytics
