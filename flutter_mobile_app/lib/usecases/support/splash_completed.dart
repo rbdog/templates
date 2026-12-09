@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../domain/debug/index.dart';
 import '../../domain/support/index.dart';
 import '../debug/provider.dart';
-import '../../di.dart';
+import '../ports.dart';
 
 /// アプリ初期化の結果
 class SplashCompletedNotifier extends AsyncNotifier<SplashCompleted> {

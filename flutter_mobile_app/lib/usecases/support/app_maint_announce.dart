@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/support/index.dart';
-import '../../di.dart';
+import '../ports.dart';
 
 class AppMaintAnnounceNotifier extends AsyncNotifier<AppMaintAnnounce> {
   @override

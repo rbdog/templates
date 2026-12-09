@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/app_notification/index.dart';
-import '../../di.dart';
+import '../ports.dart';
 
 /// アプリ通知
 class AppNotificationListNotifier extends AsyncNotifier<List<AppNotification>> {

@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/auth/index.dart';
-import '../../di.dart';
+import '../ports.dart';
 
 class SignInCredentialNotifier extends StreamNotifier<SignInCredential?> {
   @override

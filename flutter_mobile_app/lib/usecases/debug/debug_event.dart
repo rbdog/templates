@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/debug/index.dart';
-import '../../di.dart';
+import '../ports.dart';
 import 'provider.dart';
 
 /// デバッグ用

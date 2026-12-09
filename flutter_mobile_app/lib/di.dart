@@ -1,25 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 
 import 'adapters/firebase/index.dart';
 import 'adapters/platform/index.dart';
 import 'adapters/server/index.dart';
 import 'domain/debug/index.dart';
 import 'fakes/index.dart';
-import 'ports/analytics.dart';
-import 'ports/app_info.dart';
-import 'ports/app_notification.dart';
-import 'ports/app_status.dart';
-import 'ports/app_store.dart';
-import 'ports/auth.dart';
-import 'ports/console.dart';
-import 'ports/database.dart';
-import 'ports/example.dart';
-import 'ports/startup.dart';
-import 'ports/system_locale.dart';
-import 'ports/user.dart';
 import 'usecases/debug/provider.dart';
+import 'usecases/ports.dart';
 
 /// 起動中のフレーバー
 final flavor = _flavorOf(appFlavor);
@@ -38,87 +27,58 @@ Flavor _flavorOf(String? name) {
   }
 }
 
-/// Example
-final examplePortProvider = Provider<ExamplePort>((ref) {
-  return switch (flavor) {
-    Flavor.dev => const FakeExample(),
-    Flavor.stg || Flavor.prd => const ServerExampleAdapter(),
-  };
-});
+/// 起動時にポートへ実装を渡す
+final List<Override> overrides = switch (flavor) {
+  Flavor.dev => _devOverrides,
+  Flavor.stg || Flavor.prd => _releaseOverrides,
+};
 
-/// アプリ情報
-final appInfoPortProvider = Provider<AppInfoPort>((ref) {
-  return const PlatformAppInfoAdapter();
-});
+/// dev: 外部につながない
+final _devOverrides = [
+  ..._platformOverrides,
+  analyticsPortProvider.overrideWith(
+    (ref) => FakeAnalytics(logger: ref.watch(loggerProvider(Layer.fakes))),
+  ),
+  appNotificationPortProvider.overrideWithValue(const FakeAppNotification()),
+  appStatusPortProvider.overrideWith(
+    (ref) => FakeAppStatus(logger: ref.watch(loggerProvider(Layer.fakes))),
+  ),
+  authPortProvider.overrideWith((ref) => FakeAuth()),
+  databasePortProvider.overrideWith(
+    (ref) => FakeDatabase(logger: ref.watch(loggerProvider(Layer.fakes))),
+  ),
+  examplePortProvider.overrideWithValue(const FakeExample()),
+  startupPortProvider.overrideWith(
+    (ref) => FakeStartup(logger: ref.watch(loggerProvider(Layer.fakes))),
+  ),
+  userPortProvider.overrideWithValue(const FakeUser()),
+];
 
-/// アプリストア
-final appStorePortProvider = Provider<AppStorePort>((ref) {
-  return const PlatformAppStoreAdapter();
-});
+/// stg, prd: Firebase と自前のサーバーにつなぐ
+final _releaseOverrides = [
+  ..._platformOverrides,
+  analyticsPortProvider.overrideWithValue(const FirebaseAnalyticsAdapter()),
+  appNotificationPortProvider.overrideWithValue(
+    const ServerAppNotificationAdapter(),
+  ),
+  appStatusPortProvider.overrideWithValue(const FirebaseAppStatusAdapter()),
+  authPortProvider.overrideWithValue(const FirebaseAuthAdapter()),
+  databasePortProvider.overrideWithValue(const FirebaseDatabaseAdapter()),
+  examplePortProvider.overrideWithValue(const ServerExampleAdapter()),
+  startupPortProvider.overrideWithValue(const FirebaseStartupAdapter()),
+  userPortProvider.overrideWithValue(const ServerUserAdapter()),
+];
 
-/// コンソール
-final consolePortProvider = Provider.autoDispose<ConsolePort>((ref) {
-  return kReleaseMode ? const FakeConsole() : const PlatformConsoleAdapter();
-});
-
-/// アナリティクス
-final analyticsPortProvider = Provider<AnalyticsPort>((ref) {
-  return switch (flavor) {
-    Flavor.dev => FakeAnalytics(logger: ref.watch(loggerProvider(Layer.fakes))),
-    Flavor.stg || Flavor.prd => const FirebaseAnalyticsAdapter(),
-  };
-});
-
-/// 認証
-final authPortProvider = Provider<AuthPort>((ref) {
-  return switch (flavor) {
-    Flavor.dev => FakeAuth(),
-    Flavor.stg || Flavor.prd => const FirebaseAuthAdapter(),
-  };
-});
-
-/// 起動の準備
-final startupPortProvider = Provider<StartupPort>((ref) {
-  return switch (flavor) {
-    Flavor.dev => FakeStartup(logger: ref.watch(loggerProvider(Layer.fakes))),
-    Flavor.stg || Flavor.prd => const FirebaseStartupAdapter(),
-  };
-});
-
-/// データベース
-final databasePortProvider = Provider<DatabasePort>((ref) {
-  return switch (flavor) {
-    Flavor.dev => FakeDatabase(logger: ref.watch(loggerProvider(Layer.fakes))),
-    Flavor.stg || Flavor.prd => const FirebaseDatabaseAdapter(),
-  };
-});
-
-/// アプリの提供状況
-final appStatusPortProvider = Provider<AppStatusPort>((ref) {
-  return switch (flavor) {
-    Flavor.dev => FakeAppStatus(logger: ref.watch(loggerProvider(Layer.fakes))),
-    Flavor.stg || Flavor.prd => const FirebaseAppStatusAdapter(),
-  };
-});
-
-/// アプリからのお知らせ
-final appNotificationPortProvider = Provider<AppNotificationPort>((ref) {
-  return switch (flavor) {
-    Flavor.dev => const FakeAppNotification(),
-    Flavor.stg || Flavor.prd => const ServerAppNotificationAdapter(),
-  };
-});
-
-/// 端末のロケール
-final systemLocalePortProvider = Provider<SystemLocalePort>((ref) {
-  final logger = ref.watch(loggerProvider(Layer.adapters));
-  return PlatformSystemLocaleAdapter(logger: logger);
-});
-
-/// ユーザー
-final userPortProvider = Provider<UserPort>((ref) {
-  return switch (flavor) {
-    Flavor.dev => const FakeUser(),
-    Flavor.stg || Flavor.prd => const ServerUserAdapter(),
-  };
-});
+/// どのフレーバーでも端末につなぐ
+final _platformOverrides = [
+  appInfoPortProvider.overrideWithValue(const PlatformAppInfoAdapter()),
+  appStorePortProvider.overrideWithValue(const PlatformAppStoreAdapter()),
+  consolePortProvider.overrideWithValue(
+    kReleaseMode ? const FakeConsole() : const PlatformConsoleAdapter(),
+  ),
+  systemLocalePortProvider.overrideWith(
+    (ref) => PlatformSystemLocaleAdapter(
+      logger: ref.watch(loggerProvider(Layer.adapters)),
+    ),
+  ),
+];

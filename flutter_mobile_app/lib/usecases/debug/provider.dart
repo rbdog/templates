@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/debug/index.dart';
-import '../../di.dart';
+import '../ports.dart';
 import 'debug_event.dart';
 
 final debugEventProvider =

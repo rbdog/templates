@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/user/index.dart';
 import '../auth/provider.dart';
-import '../../di.dart';
+import '../ports.dart';
 
 class UserNotifier extends AsyncNotifier<User?> {
   @override

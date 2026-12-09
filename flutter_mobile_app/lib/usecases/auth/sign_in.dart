@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../di.dart';
+import '../ports.dart';
 import '../../domain/auth/index.dart';
 import '../../ports/auth.dart';
 

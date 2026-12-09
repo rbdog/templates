@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../di.dart';
+import '../ports.dart';
 import '../../ports/app_store.dart';
 
 /// アプリストアを開く

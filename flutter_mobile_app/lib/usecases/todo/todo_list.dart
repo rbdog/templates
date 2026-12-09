@@ -5,7 +5,7 @@ import '../../domain/debug/index.dart';
 import '../../domain/marketing/index.dart';
 import '../../domain/todo/index.dart';
 import '../debug/provider.dart';
-import '../../di.dart';
+import '../ports.dart';
 import '../user/provider.dart';
 
 /// Todo一覧を管理するノティファイヤ
