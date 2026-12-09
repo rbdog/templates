@@ -39,11 +39,14 @@ flutter gen-l10n
 ![image](https://github.com/rbdog/templates/blob/main/docs/architecture/mobile-app.svg?raw=true)
 
 - `ui`: 相手からのアクセス (依存) に応答する側
-- `adapters`: こちらからアクセス (依存) する側
 - `usecases`: アプリの操作単位
 - `ports`: usecases から見える唯一の外界
 - `domain`: 型と純粋関数のみ
-- `di.dart`: 起動時に adapter を port へ注入する
+- `adapters`: 外部 (`firebase`, `server`, `platform`) ごとに ports を実装する
+- `fakes`: 外部につながずに ports を実装する (dev フレーバー)
+- `di.dart`: フレーバーごとに実装を選び、起動時に ports へ渡す
+
+[設計の方針](../docs/architecture/README.md)
 
 <br />
 
