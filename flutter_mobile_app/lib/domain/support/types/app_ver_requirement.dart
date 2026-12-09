@@ -1,8 +1,8 @@
 import '../../debug/types/semver.dart';
 
-/// アプリバージョン設定値
-class AppVerConfig {
-  const AppVerConfig({
+/// アプリバージョンの要件
+class AppVerRequirement {
+  const AppVerRequirement({
     required this.latest,
     required this.yellowLine,
     required this.redLine,

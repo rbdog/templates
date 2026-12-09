@@ -26,9 +26,9 @@ class AppVerData {
   /// サポートされる最低バージョン
   final String redLine;
 
-  AppVerConfig toAppVerConfig() {
+  AppVerRequirement toAppVerRequirement() {
     final converter = SemverConverter();
-    return AppVerConfig(
+    return AppVerRequirement(
       latest: converter.fromString(latest),
       yellowLine: converter.fromString(yellowLine),
       redLine: converter.fromString(redLine),
@@ -50,12 +50,12 @@ class AppMaintData {
   /// 予定
   final AppMaintPlanData? plan;
 
-  AppMaintConfig toAppMaintConfig() {
+  AppMaintSchedule toAppMaintSchedule() {
     final plan = this.plan;
     if (plan == null) {
-      return AppMaintConfigNoPlan();
+      return AppMaintScheduleNoPlan();
     }
-    return AppMaintConfigWithPlan(
+    return AppMaintScheduleWithPlan(
       plan: AppMaintPlan(
         startAt: DateTime.parse(plan.startAt),
         endAt: DateTime.parse(plan.endAt),

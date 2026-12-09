@@ -1,9 +1,9 @@
-sealed class AppMaintConfig {}
+sealed class AppMaintSchedule {}
 
-class AppMaintConfigNoPlan extends AppMaintConfig {}
+class AppMaintScheduleNoPlan extends AppMaintSchedule {}
 
-class AppMaintConfigWithPlan extends AppMaintConfig {
-  AppMaintConfigWithPlan({required this.plan});
+class AppMaintScheduleWithPlan extends AppMaintSchedule {
+  AppMaintScheduleWithPlan({required this.plan});
   final AppMaintPlan plan;
 }
 

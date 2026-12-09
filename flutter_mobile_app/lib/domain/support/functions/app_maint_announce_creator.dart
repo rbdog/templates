@@ -1,18 +1,18 @@
 import '../types/app_maint_announce.dart';
-import '../types/app_maint_config.dart';
+import '../types/app_maint_schedule.dart';
 
 /// アプリのメンテナンスを判定するクラス
 class AppMaintAnnounceCreator {
   const AppMaintAnnounceCreator();
 
   AppMaintAnnounce create({
-    required AppMaintConfig config,
+    required AppMaintSchedule schedule,
     required DateTime now,
   }) {
-    switch (config) {
-      case AppMaintConfigNoPlan():
+    switch (schedule) {
+      case AppMaintScheduleNoPlan():
         return AppMaintAnnounceNone();
-      case AppMaintConfigWithPlan(:final plan):
+      case AppMaintScheduleWithPlan(:final plan):
         // メンテナンス前
         final isBeforeMaint = now.isBefore(plan.startAt);
         // もうすぐ

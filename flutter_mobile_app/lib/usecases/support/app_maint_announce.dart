@@ -7,11 +7,11 @@ class AppMaintAnnounceNotifier extends AsyncNotifier<AppMaintAnnounce> {
   @override
   Future<AppMaintAnnounce> build() async {
     final appStatus = ref.read(appStatusPortProvider);
-    final config = await appStatus.getAppMaintConfig();
+    final schedule = await appStatus.getAppMaintSchedule();
 
     const creator = AppMaintAnnounceCreator();
     final now = DateTime.now();
-    final announce = creator.create(config: config, now: now);
+    final announce = creator.create(schedule: schedule, now: now);
 
     return announce;
   }

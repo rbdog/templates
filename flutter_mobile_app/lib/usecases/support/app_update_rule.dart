@@ -13,7 +13,7 @@ class AppUpdatePolicyNotifier extends AsyncNotifier<AppUpdateRule> {
   Future<AppUpdateRule> _getPolicy() async {
     /// 利用可能なアプリバージョンを取得
     final appStatus = ref.read(appStatusPortProvider);
-    final config = await appStatus.getAppVerConfig();
+    final requirement = await appStatus.getAppVerRequirement();
 
     /// このアプリのバージョンを取得
     final appInfo = ref.read(appInfoPortProvider);
@@ -21,7 +21,7 @@ class AppUpdatePolicyNotifier extends AsyncNotifier<AppUpdateRule> {
 
     /// 2つの情報を比較
     const validator = AppUpdateRuleCreator();
-    final policy = validator.create(config: config, appVer: appVer);
+    final policy = validator.create(requirement: requirement, appVer: appVer);
     return policy;
   }
 }

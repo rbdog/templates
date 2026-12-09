@@ -7,15 +7,15 @@ class FirebaseAppStatusAdapter implements AppStatusPort {
   const FirebaseAppStatusAdapter();
 
   @override
-  Future<AppVerConfig> getAppVerConfig() async {
+  Future<AppVerRequirement> getAppVerRequirement() async {
     final json = await _getJson('app_ver');
-    return AppVerData.fromJson(json).toAppVerConfig();
+    return AppVerData.fromJson(json).toAppVerRequirement();
   }
 
   @override
-  Future<AppMaintConfig> getAppMaintConfig() async {
+  Future<AppMaintSchedule> getAppMaintSchedule() async {
     final json = await _getJson('app_maint');
-    return AppMaintData.fromJson(json).toAppMaintConfig();
+    return AppMaintData.fromJson(json).toAppMaintSchedule();
   }
 
   /// Remote Config から JSON を読む
