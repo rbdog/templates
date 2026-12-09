@@ -1,6 +1,5 @@
-import 'package:flutter/foundation.dart';
-import 'package:intl/intl_browser.dart' as browser;
-import 'package:intl/intl_standalone.dart' as standalone;
+import 'package:intl/intl_standalone.dart'
+    if (dart.library.js_interop) 'package:intl/intl_browser.dart';
 
 import '../../ports/logger.dart';
 import '../../ports/system_locale.dart';
@@ -14,11 +13,7 @@ class PlatformSystemLocaleAdapter implements SystemLocalePort {
   @override
   Future<void> init() async {
     logger.info('システムロケールの初期化を開始します');
-    if (kIsWeb) {
-      await browser.findSystemLocale();
-    } else {
-      await standalone.findSystemLocale();
-    }
+    await findSystemLocale();
     logger.info('システムロケールの初期化を完了しました');
   }
 }
