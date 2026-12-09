@@ -1,2 +1,2 @@
-export 'example_record.dart';
+export 'example.dart';
 export 'provider.dart';
