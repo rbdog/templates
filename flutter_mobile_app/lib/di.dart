@@ -1,20 +1,19 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'ports/app_flavor.dart';
 import 'ports/app_info.dart';
 import 'ports/app_store.dart';
 import 'ports/console.dart';
-import 'ports/example_service.dart';
-import 'ports/firebase_analytics.dart';
-import 'ports/firebase_auth.dart';
-import 'ports/firebase_core.dart';
-import 'ports/firebase_firestore.dart';
-import 'ports/firebase_remote_config.dart';
-import 'ports/notification_api.dart';
+import 'ports/example.dart';
+import 'ports/analytics.dart';
+import 'ports/auth.dart';
+import 'ports/startup.dart';
+import 'ports/database.dart';
+import 'ports/app_status.dart';
+import 'ports/app_notification.dart';
 import 'ports/system_locale.dart';
-import 'ports/user_api.dart';
-import 'adapters/app_flavor/index.dart' as app_flavor;
+import 'ports/user.dart';
 import 'adapters/app_info/index.dart' as app_info;
 import 'adapters/app_store/index.dart' as app_store;
 import 'adapters/console/index.dart' as console;
@@ -31,11 +30,24 @@ import 'domain/debug/index.dart';
 import 'usecases/debug/provider.dart';
 
 /// 起動中のフレーバー
-final AppFlavor _appFlavor = app_flavor.ImplDefault();
-final flavor = _appFlavor.getFlavor();
+final flavor = _flavorOf(appFlavor);
+
+Flavor _flavorOf(String? name) {
+  switch (name) {
+    case 'dev':
+      return Flavor.dev;
+    case 'stg':
+      return Flavor.stg;
+    case 'prd':
+      return Flavor.prd;
+    default:
+      debugPrint('flavor が指定されていません. dev を使用します.');
+      return Flavor.dev;
+  }
+}
 
 /// Example
-final exampleServiceProvider = Provider<ExampleService>((ref) {
+final examplePortProvider = Provider<ExamplePort>((ref) {
   return switch (flavor) {
     Flavor.dev => example_service.ImplDev(),
     Flavor.stg => example_service.ImplStg(),
@@ -44,26 +56,26 @@ final exampleServiceProvider = Provider<ExampleService>((ref) {
 });
 
 /// アプリ情報
-final appInfoProvider = Provider<AppInfo>((ref) {
+final appInfoPortProvider = Provider<AppInfoPort>((ref) {
   final logger = ref.watch(loggerProvider(Layer.adapters));
 
   return app_info.ImplDefault(logger: logger);
 });
 
 /// アプリストア
-final appStoreProvider = Provider<AppStore>((ref) {
+final appStorePortProvider = Provider<AppStorePort>((ref) {
   return app_store.ImplDefault();
 });
 
 /// コンソール
-final consoleProvider = Provider.autoDispose<Console>((ref) {
+final consolePortProvider = Provider.autoDispose<ConsolePort>((ref) {
   const debugConsole = console.ImplDefault();
   const releaseConsole = console.ImplDisabled();
   return kReleaseMode ? releaseConsole : debugConsole;
 });
 
 /// Firebase Analytics
-final firebaseAnalyticsProvider = Provider<FirebaseAnalytics>((ref) {
+final analyticsPortProvider = Provider<AnalyticsPort>((ref) {
   final logger = ref.watch(loggerProvider(Layer.adapters));
 
   return switch (flavor) {
@@ -74,7 +86,7 @@ final firebaseAnalyticsProvider = Provider<FirebaseAnalytics>((ref) {
 });
 
 /// Firebase Auth
-final firebaseAuthProvider = Provider<FirebaseAuth>((ref) {
+final authPortProvider = Provider<AuthPort>((ref) {
   return switch (flavor) {
     Flavor.dev => firebase_auth.ImplDev(),
     Flavor.stg => firebase_auth.ImplStg(),
@@ -83,7 +95,7 @@ final firebaseAuthProvider = Provider<FirebaseAuth>((ref) {
 });
 
 /// Firebase Core
-final firebaseCoreProvider = Provider<FirebaseCore>((ref) {
+final startupPortProvider = Provider<StartupPort>((ref) {
   final logger = ref.watch(loggerProvider(Layer.adapters));
 
   return switch (flavor) {
@@ -94,7 +106,7 @@ final firebaseCoreProvider = Provider<FirebaseCore>((ref) {
 });
 
 /// Firebase Firestore
-final firebaseFirestoreProvider = Provider<FirebaseFirestore>((ref) {
+final databasePortProvider = Provider<DatabasePort>((ref) {
   final logger = ref.watch(loggerProvider(Layer.adapters));
 
   return switch (flavor) {
@@ -105,7 +117,7 @@ final firebaseFirestoreProvider = Provider<FirebaseFirestore>((ref) {
 });
 
 /// Firebase Remote Config
-final firebaseRemoteConfigProvider = Provider<FirebaseRemoteConfig>((ref) {
+final appStatusPortProvider = Provider<AppStatusPort>((ref) {
   final logger = ref.watch(loggerProvider(Layer.adapters));
 
   return switch (flavor) {
@@ -116,7 +128,7 @@ final firebaseRemoteConfigProvider = Provider<FirebaseRemoteConfig>((ref) {
 });
 
 /// 通知用のAPI
-final notificationApiProvider = Provider<NotificationApi>((ref) {
+final appNotificationPortProvider = Provider<AppNotificationPort>((ref) {
   return switch (flavor) {
     Flavor.dev => notification_api.ImplDev(),
     Flavor.stg => notification_api.ImplStg(),
@@ -125,14 +137,14 @@ final notificationApiProvider = Provider<NotificationApi>((ref) {
 });
 
 /// System Locale
-final systemLocaleProvider = Provider<SystemLocale>((ref) {
+final systemLocalePortProvider = Provider<SystemLocalePort>((ref) {
   final logger = ref.watch(loggerProvider(Layer.adapters));
 
   return system_locale.ImplDefault(logger: logger);
 });
 
 /// ユーザー API
-final userApiProvider = Provider<UserApi>((ref) {
+final userPortProvider = Provider<UserPort>((ref) {
   return switch (flavor) {
     Flavor.dev => user_api.ImplDev(),
     Flavor.stg => user_api.ImplStg(),

@@ -1,8 +1,8 @@
 import '../../domain/app_notification/index.dart';
-import '../../ports/notification_api.dart';
+import '../../ports/app_notification.dart';
 
 /// prd
-class ImplPrd implements NotificationApi {
+class ImplPrd implements AppNotificationPort {
   @override
   Future<List<AppNotification>> getNotifications() async {
     return [];

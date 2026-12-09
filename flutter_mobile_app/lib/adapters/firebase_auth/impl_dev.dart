@@ -2,10 +2,10 @@
 import 'dart:async';
 
 import '../../domain/auth/index.dart';
-import '../../ports/firebase_auth.dart';
+import '../../ports/auth.dart';
 
 /// devフレーバー用の Firebase Auth
-class ImplDev implements FirebaseAuth {
+class ImplDev implements AuthPort {
   final streamController = StreamController<SignInCredential?>();
 
   @override

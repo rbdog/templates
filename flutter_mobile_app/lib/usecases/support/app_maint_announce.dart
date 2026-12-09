@@ -6,8 +6,8 @@ import '../../di.dart';
 class AppMaintAnnounceNotifier extends AsyncNotifier<AppMaintAnnounce> {
   @override
   Future<AppMaintAnnounce> build() async {
-    final remoteConfig = ref.read(firebaseRemoteConfigProvider);
-    final config = await remoteConfig.getAppMaintConfig();
+    final appStatus = ref.read(appStatusPortProvider);
+    final config = await appStatus.getAppMaintConfig();
 
     const creator = AppMaintAnnounceCreator();
     final now = DateTime.now();

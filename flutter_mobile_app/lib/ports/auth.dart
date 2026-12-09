@@ -1,7 +1,7 @@
 import '../domain/auth/index.dart';
 
-/// Firebase Auth
-abstract interface class FirebaseAuth {
+/// 認証
+abstract interface class AuthPort {
   /// 認証の変化を監視
   Stream<SignInCredential?> watchCredential();
 

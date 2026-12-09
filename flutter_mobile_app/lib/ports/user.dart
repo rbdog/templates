@@ -1,7 +1,7 @@
 import '../domain/user/index.dart';
 
-/// User API
-abstract interface class UserApi {
+/// ユーザー
+abstract interface class UserPort {
   /// ユーザーを取得
   Future<User?> getUser({required String id});
 }

@@ -1,9 +1,9 @@
 import '../../ports/logger.dart';
 import '../../domain/todo/index.dart';
-import '../../ports/firebase_firestore.dart';
+import '../../ports/database.dart';
 
 /// devフレーバー用の Firestore
-class ImplDev implements FirebaseFirestore {
+class ImplDev implements DatabasePort {
   const ImplDev({required this.logger});
 
   final Logger logger;

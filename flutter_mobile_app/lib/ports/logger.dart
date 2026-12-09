@@ -8,7 +8,7 @@ class Logger {
     required this.layer,
   });
 
-  final Console console;
+  final ConsolePort console;
   final LogFilter filter;
   final Layer layer;
 

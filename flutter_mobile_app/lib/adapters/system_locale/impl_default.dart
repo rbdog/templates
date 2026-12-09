@@ -7,7 +7,7 @@ import 'package:intl/intl_standalone.dart' as standalone;
 import '../../ports/system_locale.dart';
 
 /// 共通用システムロケール
-class ImplDefault implements SystemLocale {
+class ImplDefault implements SystemLocalePort {
   const ImplDefault({required this.logger});
 
   final Logger logger;

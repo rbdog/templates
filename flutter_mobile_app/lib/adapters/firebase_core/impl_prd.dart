@@ -1,7 +1,7 @@
-import '../../ports/firebase_core.dart';
+import '../../ports/startup.dart';
 
 /// prdフレーバー用の Firebase Core
-class ImplPrd implements FirebaseCore {
+class ImplPrd implements StartupPort {
   @override
   Future<void> init() async {
     // DO NOTHING

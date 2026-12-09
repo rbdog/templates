@@ -7,11 +7,11 @@ import '../../ports/app_store.dart';
 class OpenAppStore {
   const OpenAppStore({required this.store});
 
-  final AppStore store;
+  final AppStorePort store;
 
   Future<void> call() => store.open();
 }
 
 final openAppStoreProvider = Provider<OpenAppStore>((ref) {
-  return OpenAppStore(store: ref.read(appStoreProvider));
+  return OpenAppStore(store: ref.read(appStorePortProvider));
 });

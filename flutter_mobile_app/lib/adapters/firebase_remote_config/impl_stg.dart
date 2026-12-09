@@ -1,7 +1,7 @@
 import '../../domain/support/index.dart';
-import '../../ports/firebase_remote_config.dart';
+import '../../ports/app_status.dart';
 
-class ImplStg implements FirebaseRemoteConfig {
+class ImplStg implements AppStatusPort {
   @override
   Future<AppVerConfig> getAppVerConfig() async {
     throw UnimplementedError();

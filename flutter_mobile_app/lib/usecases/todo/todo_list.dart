@@ -15,10 +15,10 @@ class TodoListNotifier extends AsyncNotifier<List<Todo>> {
     final logger = ref.read(loggerProvider(Layer.usecases));
     logger.info('Todo一覧を初期化します');
 
-    // Firestore から取得
-    final firestore = ref.read(firebaseFirestoreProvider);
+    // データベースから取得
+    final database = ref.read(databasePortProvider);
     final user = await ref.read(userProvider.future);
-    final todos = await firestore.findTodosByUserId(user!.id);
+    final todos = await database.findTodosByUserId(user!.id);
     return todos;
   }
 
@@ -29,8 +29,8 @@ class TodoListNotifier extends AsyncNotifier<List<Todo>> {
 
     final current = await future;
 
-    // Firebaseにイベントを報告する
-    final analytics = ref.read(firebaseAnalyticsProvider);
+    // アナリティクスにイベントを送る
+    final analytics = ref.read(analyticsPortProvider);
     analytics.sendEvent(AnalyticsEvent.addNewTodo);
 
     // ドメインを呼んで新しいTodoを作成
@@ -48,8 +48,8 @@ class TodoListNotifier extends AsyncNotifier<List<Todo>> {
 
     await future;
 
-    // Firebaseにイベントを報告する
-    final analytics = ref.read(firebaseAnalyticsProvider);
+    // アナリティクスにイベントを送る
+    final analytics = ref.read(analyticsPortProvider);
     analytics.sendEvent(AnalyticsEvent.deleteTodo);
 
     final newList = List.of(state.value!);

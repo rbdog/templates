@@ -12,11 +12,11 @@ class AppUpdatePolicyNotifier extends AsyncNotifier<AppUpdateRule> {
   /// 最新バージョン情報を取得
   Future<AppUpdateRule> _getPolicy() async {
     /// 利用可能なアプリバージョンを取得
-    final remoteConfig = ref.read(firebaseRemoteConfigProvider);
-    final config = await remoteConfig.getAppVerConfig();
+    final appStatus = ref.read(appStatusPortProvider);
+    final config = await appStatus.getAppVerConfig();
 
     /// このアプリのバージョンを取得
-    final appInfo = ref.read(appInfoProvider);
+    final appInfo = ref.read(appInfoPortProvider);
     final appVer = await appInfo.getVer();
 
     /// 2つの情報を比較

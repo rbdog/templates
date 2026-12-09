@@ -1,4 +1,4 @@
-import '../../ports/example_service.dart';
+import '../../ports/example.dart';
 
 /// stgフレーバー用の Example
-class ImplStg implements ExampleService {}
+class ImplStg implements ExamplePort {}

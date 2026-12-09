@@ -6,7 +6,7 @@ import '../../di.dart';
 class SignInCredentialNotifier extends StreamNotifier<SignInCredential?> {
   @override
   Stream<SignInCredential?> build() {
-    final auth = ref.read(firebaseAuthProvider);
+    final auth = ref.read(authPortProvider);
     return auth.watchCredential();
   }
 }

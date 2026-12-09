@@ -2,9 +2,9 @@ import '../../ports/logger.dart';
 import '../../domain/debug/index.dart';
 import '../../domain/support/index.dart';
 import 'dto.dart' as models;
-import '../../ports/firebase_remote_config.dart';
+import '../../ports/app_status.dart';
 
-class ImplDev implements FirebaseRemoteConfig {
+class ImplDev implements AppStatusPort {
   const ImplDev({required this.logger});
 
   final Logger logger;

@@ -1,7 +1,7 @@
-import '../../ports/firebase_core.dart';
+import '../../ports/startup.dart';
 
 /// stgフレーバー用の Firebase Core
-class ImplStg implements FirebaseCore {
+class ImplStg implements StartupPort {
   @override
   Future<void> init() async {
     // DO NOTHING

@@ -1,7 +1,7 @@
 import '../domain/marketing/index.dart';
 
-/// Firebase Analytics
-abstract interface class FirebaseAnalytics {
+/// アナリティクス
+abstract interface class AnalyticsPort {
   /// イベントを送信
   Future<void> sendEvent(AnalyticsEvent event);
 }

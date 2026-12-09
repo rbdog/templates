@@ -1,5 +1,5 @@
 /// ログ出力用のコンソール
-abstract interface class Console {
+abstract interface class ConsolePort {
   /// 警告(赤) を出力
   void red(String message);
 

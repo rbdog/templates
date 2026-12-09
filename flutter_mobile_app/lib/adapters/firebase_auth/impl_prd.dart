@@ -1,8 +1,8 @@
 import '../../domain/auth/index.dart';
-import '../../ports/firebase_auth.dart';
+import '../../ports/auth.dart';
 
 /// prdフレーバー用の Firebase Auth
-class ImplPrd implements FirebaseAuth {
+class ImplPrd implements AuthPort {
   @override
   Stream<SignInCredential?> watchCredential() {
     throw UnimplementedError();

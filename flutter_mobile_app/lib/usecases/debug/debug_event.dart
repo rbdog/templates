@@ -15,7 +15,7 @@ class DebugEventNotifier extends Notifier<void> {
     logger.info('---- デバッグイベント ----');
     if (number == 1) {
       logger.info('DEBUG: 1. 遠隔操作でサインアウト');
-      ref.read(firebaseAuthProvider).signOut();
+      ref.read(authPortProvider).signOut();
     } else {
       logger.info('DEBUG: ?. 登録されていないイベントです');
     }

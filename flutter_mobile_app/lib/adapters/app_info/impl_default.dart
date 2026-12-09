@@ -6,7 +6,7 @@ import '../../domain/debug/index.dart';
 import '../../ports/app_info.dart';
 
 /// アプリ情報
-class ImplDefault implements AppInfo {
+class ImplDefault implements AppInfoPort {
   const ImplDefault({required this.logger});
 
   final Logger logger;

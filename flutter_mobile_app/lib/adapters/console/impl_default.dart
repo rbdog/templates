@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'colored_string.dart';
 import '../../ports/console.dart';
 
-/// Console
-class ImplDefault implements Console {
+/// ConsolePort
+class ImplDefault implements ConsolePort {
   const ImplDefault();
 
   @override

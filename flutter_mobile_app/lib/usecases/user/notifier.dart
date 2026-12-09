@@ -9,8 +9,8 @@ class UserNotifier extends AsyncNotifier<User?> {
   Future<User?> build() async {
     final credential = await ref.read(signInCredentialProvider.future);
     if (credential == null) return null;
-    final api = ref.read(userApiProvider);
-    final user = api.getUser(id: credential.userId);
+    final userPort = ref.read(userPortProvider);
+    final user = userPort.getUser(id: credential.userId);
     return user;
   }
 }

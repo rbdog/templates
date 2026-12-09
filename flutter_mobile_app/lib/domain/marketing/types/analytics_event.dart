@@ -1,4 +1,4 @@
-/// Firebase Analytics 対象のイベント
+/// アナリティクスに送るイベント
 enum AnalyticsEvent {
   /// 新しいTodoを追加した
   addNewTodo,

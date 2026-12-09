@@ -1,8 +1,8 @@
 import '../../ports/logger.dart';
-import '../../ports/firebase_core.dart';
+import '../../ports/startup.dart';
 
 /// devフレーバー用の Firebase Core
-class ImplDev implements FirebaseCore {
+class ImplDev implements StartupPort {
   const ImplDev({required this.logger});
   final Logger logger;
 

@@ -1,7 +1,7 @@
 import '../domain/support/index.dart';
 
-/// Firebase Remote Config
-abstract interface class FirebaseRemoteConfig {
+/// アプリの提供状況 (バージョンとメンテナンス)
+abstract interface class AppStatusPort {
   /// 利用可能なアプリバージョンを取得
   Future<AppVerConfig> getAppVerConfig();
 

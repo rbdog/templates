@@ -1,5 +1,5 @@
-/// アプリ情報
-abstract interface class AppStore {
+/// アプリストア
+abstract interface class AppStorePort {
   /// アプリストアを開く
   Future<void> open();
 }

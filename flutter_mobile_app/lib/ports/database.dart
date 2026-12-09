@@ -1,7 +1,7 @@
 import '../domain/todo/index.dart';
 
-/// Firebase Firestore
-abstract interface class FirebaseFirestore {
+/// データベース
+abstract interface class DatabasePort {
   /// ユーザーIDでTodoを取得
   Future<List<Todo>> findTodosByUserId(String userId);
 }

@@ -16,12 +16,12 @@ class SplashCompletedNotifier extends AsyncNotifier<SplashCompleted> {
     // この行を消しても問題ない
     await Future.delayed(const Duration(seconds: 3));
 
-    // Firebaseを初期化
-    final firebaseCore = ref.read(firebaseCoreProvider);
-    await firebaseCore.init();
+    // 外部サービスの準備
+    final startup = ref.read(startupPortProvider);
+    await startup.init();
 
     // システムロケールを初期化
-    final systemLocale = ref.read(systemLocaleProvider);
+    final systemLocale = ref.read(systemLocalePortProvider);
     await systemLocale.init();
 
     logger.info('アプリの初期化が完了しました');

@@ -25,7 +25,7 @@ final logFilterProvider = Provider.autoDispose<LogFilter>((ref) {
 
 final loggerProvider = Provider.family.autoDispose<Logger, Layer>((ref, layer) {
   final filter = ref.watch(logFilterProvider);
-  final console = ref.watch(consoleProvider);
+  final console = ref.watch(consolePortProvider);
 
   return Logger(filter: filter, console: console, layer: layer);
 });

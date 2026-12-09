@@ -1,8 +1,8 @@
 import '../../domain/user/index.dart';
-import '../../ports/user_api.dart';
+import '../../ports/user.dart';
 
 /// stg
-class ImplStg implements UserApi {
+class ImplStg implements UserPort {
   @override
   Future<User?> getUser({required String id}) async {
     throw UnimplementedError();

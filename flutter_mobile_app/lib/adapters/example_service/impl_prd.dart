@@ -1,4 +1,4 @@
-import '../../ports/example_service.dart';
+import '../../ports/example.dart';
 
 /// prdフレーバー用の Example
-class ImplPrd implements ExampleService {}
+class ImplPrd implements ExamplePort {}

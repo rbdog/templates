@@ -1,9 +1,9 @@
 import '../../ports/logger.dart';
 import '../../domain/marketing/index.dart';
-import '../../ports/firebase_analytics.dart';
+import '../../ports/analytics.dart';
 
 /// devフレーバー用の Firebase Analytics
-class ImplDev implements FirebaseAnalytics {
+class ImplDev implements AnalyticsPort {
   const ImplDev({required this.logger});
   final Logger logger;
 

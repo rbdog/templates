@@ -7,7 +7,7 @@ import '../../di.dart';
 class AppNotificationListNotifier extends AsyncNotifier<List<AppNotification>> {
   @override
   Future<List<AppNotification>> build() async {
-    final api = ref.read(notificationApiProvider);
-    return api.getNotifications();
+    final appNotification = ref.read(appNotificationPortProvider);
+    return appNotification.getNotifications();
   }
 }

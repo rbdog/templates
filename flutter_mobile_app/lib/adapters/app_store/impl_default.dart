@@ -1,7 +1,7 @@
 import '../../ports/app_store.dart';
 
 /// アプリストア
-class ImplDefault implements AppStore {
+class ImplDefault implements AppStorePort {
   @override
   Future<void> open() async {
     return;
