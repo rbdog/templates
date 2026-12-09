@@ -14,4 +14,4 @@ class LogFilter {
   final List<Layer> layers;
 }
 
-enum Layer { adapters, domain, usecases, ui }
+enum Layer { adapters, fakes, domain, usecases, ui }
