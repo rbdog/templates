@@ -26,8 +26,6 @@
 - `usecases`・`ports`・`domain` は Flutter を読まない。usecases の Riverpod は Dart だけで動く `riverpod` を使う
 - すべてを読み込むのは `di.dart` だけ
 
-図は `diagrams.dart` のデータから作る。直したら `dart run docs/architecture/diagrams.dart` を実行する。
-
 ## Container / Presentational
 
 | 分類 | 種類 | フォルダ |
@@ -44,7 +42,7 @@ domain の型は業務の言葉で名付ける (接頭辞・接尾辞はいら�
 
 ### 外部とやり取りするとき (ports・adapters)
 
-- `Get*`, `Post*`, `Put*`, `Patch*`, `Delete*` の後ろに対象を付ける。対象は 1 件なら単数、複数なら複数 (`GetTodos`・`PostTodo`)。動詞だけで言えない操作は最後に付ける (`PostTodosImport`)
+- `Get*`, `Post*`, `Put*`, `Patch*`, `Delete*`
 - `*Request`, `*Response`, `*Payload`, `*Data`, `*Record`
 
 ### アプリの中で扱うとき (domain・usecases)
