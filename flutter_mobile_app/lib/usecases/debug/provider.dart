@@ -1,7 +1,6 @@
 import '../../ports/logger.dart';
 
-import 'package:flutter/foundation.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod/riverpod.dart';
 
 import '../../domain/debug/index.dart';
 import '../ports.dart';
@@ -12,16 +11,10 @@ final debugEventProvider =
       return DebugEventNotifier();
     });
 
-final logFilterProvider = Provider.autoDispose<LogFilter>((ref) {
-  const debugFilter = LogFilter(minLevel: LogLevel.info, layers: Layer.values);
-
-  const releaseFilter = LogFilter(
-    minLevel: LogLevel.error,
-    layers: Layer.values,
-  );
-
-  return kReleaseMode ? releaseFilter : debugFilter;
-});
+/// ログの絞り込み。起動時に di.dart が渡す
+final logFilterProvider = Provider<LogFilter>(
+  (ref) => throw UnimplementedError(),
+);
 
 final loggerProvider = Provider.family.autoDispose<Logger, Layer>((ref, layer) {
   final filter = ref.watch(logFilterProvider);

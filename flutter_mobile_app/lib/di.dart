@@ -71,6 +71,9 @@ final _releaseOverrides = [
 
 /// どのフレーバーでも端末につなぐ
 final _platformOverrides = [
+  logFilterProvider.overrideWithValue(
+    kReleaseMode ? _releaseLogFilter : _debugLogFilter,
+  ),
   appInfoPortProvider.overrideWithValue(const PlatformAppInfoAdapter()),
   appStorePortProvider.overrideWithValue(const PlatformAppStoreAdapter()),
   consolePortProvider.overrideWithValue(
@@ -82,3 +85,13 @@ final _platformOverrides = [
     ),
   ),
 ];
+
+const _debugLogFilter = LogFilter(
+  minLevel: LogLevel.info,
+  layers: Layer.values,
+);
+
+const _releaseLogFilter = LogFilter(
+  minLevel: LogLevel.error,
+  layers: Layer.values,
+);
