@@ -6,6 +6,7 @@ import 'dart:io';
 // 図のデータ
 // ---------------------------------------------------------------------------
 
+// dart format off
 /// レイヤー図: 左から右へ呼ばれる順。domain はみんなが使う
 const layers = GridDiagram(
   file: 'layers.svg',
@@ -15,40 +16,25 @@ const layers = GridDiagram(
   columns: 6,
   rows: 3,
   nodes: [
-    Node('user', '利用者', col: 0, row: 1, kind: Kind.actor),
-    Node('ui', 'ui', sub: '画面', col: 1, row: 1, kind: Kind.inbound),
-    Node('usecases', 'usecases', sub: '処理の流れ', col: 2, row: 1, kind: Kind.core),
-    Node('ports', 'ports', sub: '外への窓口', col: 3, row: 1, kind: Kind.port),
-    Node(
-      'adapters',
-      'adapters',
-      sub: '外部との接続',
-      col: 4,
-      row: 1,
-      kind: Kind.adapter,
-    ),
-    Node('fakes', 'fakes', sub: '外部の代わり', col: 4, row: 0, kind: Kind.fake),
-    Node('external', '外部', col: 5, row: 1, kind: Kind.cloud),
-    Node(
-      'domain',
-      'domain',
-      sub: 'ビジネスロジック',
-      col: 1,
-      row: 2,
-      span: 4,
-      kind: Kind.domain,
-    ),
+    Node('user',     '利用者',                            col: 0, row: 1,          kind: Kind.actor),
+    Node('ui',       'ui',       sub: '画面',             col: 1, row: 1,          kind: Kind.inbound),
+    Node('usecases', 'usecases', sub: '処理の流れ',       col: 2, row: 1,          kind: Kind.core),
+    Node('ports',    'ports',    sub: '外への窓口',       col: 3, row: 1,          kind: Kind.port),
+    Node('adapters', 'adapters', sub: '外部との接続',     col: 4, row: 1,          kind: Kind.adapter),
+    Node('fakes',    'fakes',    sub: '外部の代わり',     col: 4, row: 0,          kind: Kind.fake),
+    Node('external', '外部',                              col: 5, row: 1,          kind: Kind.cloud),
+    Node('domain',   'domain',   sub: 'ビジネスロジック', col: 1, row: 2, span: 4, kind: Kind.domain),
   ],
   edges: [
-    Edge('user', 'ui', '操作'),
-    Edge('ui', 'usecases', '呼ぶ'),
-    Edge('usecases', 'ports', '呼ぶ'),
-    Edge('adapters', 'ports', '実装'),
-    Edge('fakes', 'ports', '実装'),
+    Edge('user',     'ui',       '操作'),
+    Edge('ui',       'usecases', '呼ぶ'),
+    Edge('usecases', 'ports',    '呼ぶ'),
+    Edge('adapters', 'ports',    '実装'),
+    Edge('fakes',    'ports',    '実装'),
     Edge('adapters', 'external', 'つなぐ'),
-    Edge('ui', 'domain'),
+    Edge('ui',       'domain'),
     Edge('usecases', 'domain'),
-    Edge('ports', 'domain'),
+    Edge('ports',    'domain'),
     Edge('adapters', 'domain'),
   ],
 );
@@ -65,26 +51,21 @@ const flavors = RouteDiagram(
     RouteColumn('stg', '検証環境'),
     RouteColumn('prd', '本番環境'),
   ],
+  // Bar(名前, 種類, 最初の列, 最後の列)
   sections: [
     [
-      RouteRow(Label('受付', 'ui'), [Bar('ui', Kind.inbound, 0, 2)]),
-      RouteRow(Label('処理', 'usecases・domain・ports'), [
-        Bar('usecases → ports', Kind.core, 0, 2),
-      ]),
+      RouteRow(Label('受付', 'ui'),                      [Bar('ui', Kind.inbound, 0, 2)]),
+      RouteRow(Label('処理', 'usecases・domain・ports'), [Bar('usecases → ports', Kind.core, 0, 2)]),
     ],
     [
-      RouteRow(Label('外部接続', 'adapters/<外部>'), [
-        Bar('platform', Kind.adapter, 0, 2),
-      ]),
-      RouteRow(Label('', '白抜きは外部につながない'), [
-        Bar('fakes', Kind.fake, 0, 0),
-        Bar('firebase', Kind.adapter, 1, 2),
-      ]),
-      RouteRow(null, [Bar('server', Kind.adapter, 1, 2)]),
+      RouteRow(Label('外部接続', 'adapters/<外部>'),     [Bar('platform', Kind.adapter, 0, 2)]),
+      RouteRow(Label('', '白抜きは外部につながない'),    [Bar('fakes', Kind.fake, 0, 0), Bar('firebase', Kind.adapter, 1, 2)]),
+      RouteRow(null,                                     [Bar('server', Kind.adapter, 1, 2)]),
     ],
   ],
   note: 'domain は全部から使われる。adapters と fakes は ports を実装し、di.dart が起動時に渡す',
 );
+// dart format on
 
 void main() {
   final dir = File.fromUri(Platform.script).parent.path;
