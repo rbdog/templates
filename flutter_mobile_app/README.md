@@ -1,6 +1,6 @@
 # アプリ テンプレート for Android, iOS
 
-## Ver.0.23
+## Ver.0.24
 
 [ダウンロードはこちら](https://github.com/rbdog/templates)
 
