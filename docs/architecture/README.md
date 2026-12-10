@@ -7,7 +7,9 @@
 
 ## フォルダ
 
-![フレーバーごとに通るフォルダを線で描いた図](./mobile-app.svg)
+![利用者の操作が ui・usecases・ports の順に呼ばれ、adapters と fakes が ports を実装する図](./layers.svg)
+
+![フレーバーごとに通るフォルダを線で描いた図](./flavors.svg)
 
 | フォルダ | 種類 | 役割 |
 | --- | --- | --- |
@@ -23,6 +25,8 @@
 - 技術の名前 (Firebase など) はポートの名前に入れない。外部の名前は `adapters/<外部>` にだけ出す
 - `usecases`・`ports`・`domain` は Flutter を読まない。usecases の Riverpod は Dart だけで動く `riverpod` を使う
 - すべてを読み込むのは `di.dart` だけ
+
+図は `diagrams.dart` のデータから作る。直したら `dart run docs/architecture/diagrams.dart` を実行する。
 
 ## Container / Presentational
 

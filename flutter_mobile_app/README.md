@@ -36,7 +36,7 @@ flutter gen-l10n
 
 ✅ ports & adapters で組んだテンプレートです
 
-![image](https://github.com/rbdog/templates/blob/main/docs/architecture/mobile-app.svg?raw=true)
+![image](https://github.com/rbdog/templates/blob/main/docs/architecture/layers.svg?raw=true)
 
 - `ui`: 相手からのアクセス (依存) に応答する側
 - `usecases`: アプリの操作単位
