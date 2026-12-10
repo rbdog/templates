@@ -26,10 +26,13 @@
 
 ## Container / Presentational
 
-| 分類 | 種類 |
-| --- | --- |
-| Container | App, Router, Page, Observer |
-| Presentational | Layout, View, Button |
+| 分類 | 種類 | フォルダ |
+| --- | --- | --- |
+| Container | App, Router, Page, Observer | `ui/containers` |
+| Presentational | Layout, View, Button | `ui/presentationals` |
+
+- Presentational は Riverpod も usecases も読まない。受け取った値と callback だけで描く
+- 余白などの決まりは `ui/theme` に置く
 
 ## データ名
 
