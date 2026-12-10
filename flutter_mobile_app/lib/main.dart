@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'di.dart';
-import 'ui/router/app.dart';
+import 'ui/containers/app.dart';
 
 void main() {
   runApp(
