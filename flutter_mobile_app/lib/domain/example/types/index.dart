@@ -1,1 +1,1 @@
-export 'example.dart';
+export 'example_entity.dart';

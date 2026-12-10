@@ -1,10 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/example/index.dart';
-import 'example.dart';
+import 'example_entity.dart';
 
-final exampleProvider = NotifierProvider.autoDispose<ExampleNotifier, Example>(
-  () {
-    return ExampleNotifier();
-  },
-);
+final exampleEntityProvider =
+    NotifierProvider.autoDispose<ExampleEntityNotifier, ExampleEntity>(() {
+      return ExampleEntityNotifier();
+    });
