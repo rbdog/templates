@@ -21,6 +21,7 @@
 
 - 依存は `ui → usecases → ports` の一方向。`domain` はどこからでも使える
 - 技術の名前 (Firebase など) はポートの名前に入れない。外部の名前は `adapters/<外部>` にだけ出す
+- `usecases`・`ports`・`domain` は Flutter を読まない。usecases の Riverpod は Dart だけで動く `riverpod` を使う
 - すべてを読み込むのは `di.dart` だけ
 
 ## Container / Presentational
